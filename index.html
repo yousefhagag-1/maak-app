@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-host-dir>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>معاك في السكة · جرّب التطبيق</title>
+    <!-- Lets the page be added to a phone's home screen and open full screen, like an app. -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#003239" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="./icon-192.png" />
+    <meta
+      name="claude:search"
+      content="A try-it version of a fixed-seat carpool app for daily commuters in Egypt. Sign in with a sample phone number, search for a route, book a seat as a rider, manage trips as a driver, or approve drivers and record payments in the admin panel. Arabic, right to left, shown inside a phone frame beside a list of sample numbers. Like a working prototype or demo of a ride-sharing subscription app."
+    />
+    <script type="module" crossorigin src="./assets/index-DLH5zmuX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cio7_A5c.css">
+  </head>
+  <body>
+    <div id="root">
+      <p
+        style="
+          font:
+            18px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 40vh 16px 0;
+        "
+      >
+        معاك في السكة · بيحمّل…
+      </p>
+    </div>
+    <script>
+      // Runs before the app's own files. If they never load or stop with an
+      // error before the app shows, say so on screen instead of loading forever.
+      (function () {
+        function say(text) {
+          if (window.__tryReady) return;
+          var box = document.getElementById('boot-note');
+          if (!box) {
+            box = document.createElement('div');
+            box.id = 'boot-note';
+            box.style.cssText =
+              'font:15px/1.5 system-ui,sans-serif;text-align:center;padding:12px 16px;max-width:520px;margin:0 auto';
+            document.body.appendChild(box);
+          }
+          box.textContent = text;
+          if (!document.getElementById('boot-retry')) {
+            var b = document.createElement('button');
+            b.id = 'boot-retry';
+            b.type = 'button';
+            b.textContent = 'جرّب تاني';
+            b.style.cssText =
+              'display:block;margin:8px auto;min-height:44px;padding:0 24px;font:inherit;font-size:16px';
+            b.onclick = function () {
+              location.reload();
+            };
+            document.body.appendChild(b);
+          }
+        }
+        window.addEventListener('error', function (e) {
+          say('حصلت مشكلة وهي بتفتح: ' + String(e.message || 'error').slice(0, 200));
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e.reason;
+          say('حصلت مشكلة وهي بتفتح: ' + String((r && r.message) || r).slice(0, 200));
+        });
+        setTimeout(function () {
+          if (!window.__tryStarted)
+            say('ملفات التطبيق لسه ما وصلتش. لو النت بطيء استنى شوية، أو دوس جرّب تاني.');
+        }, 25000);
+      })();
+    </script>
+  </body>
+</html>
