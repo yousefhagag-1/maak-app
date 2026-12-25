@@ -1,3 +1,4 @@
+/* global self, caches, fetch, URL, Response */
 /*
  * Keeps the street map on the phone: the map's tiles, fonts and style are
  * saved the first time they are fetched, so the next visit shows the map at
